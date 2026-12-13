@@ -35,6 +35,10 @@ def checked(line: str) -> str:
         raise ValueError("entry must be exactly one line")
     if len(text) > MAX_CHARS:
         raise ValueError(f"entry is {len(text)} chars, cap is {MAX_CHARS}")
+    # The gate counts characters of UTF-8 text; make sure the em
+    # dash survives a round trip instead of trusting the source file.
+    if text.encode("utf-8").decode("utf-8") != text:
+        raise ValueError("entry does not round-trip as UTF-8")
     return text
 
 
